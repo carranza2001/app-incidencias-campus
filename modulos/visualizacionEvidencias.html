@@ -1,0 +1,249 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualización de Evidencias | USAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/css/lightbox.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/visualizacionEvidencias.css">
+</head>
+<body>
+
+<!-- El menú hamburguesa se inyecta automáticamente por global.js -->
+<div class="modulo-container">
+    <div class="page-header">
+        <h2><i class="fas fa-image me-2"></i>Visualización de Evidencias</h2>
+        <p>Acceda a imágenes adjuntas, documentos y datos completos de cada incidencia</p>
+    </div>
+
+    <!-- Panel de estadísticas -->
+    <div class="stats-mini-grid">
+        <div class="stat-mini-card">
+            <i class="fas fa-images text-primary"></i>
+            <div class="stat-mini-info">
+                <h4 id="totalEvidencias">0</h4>
+                <span>Total de Evidencias</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-image text-success"></i>
+            <div class="stat-mini-info">
+                <h4 id="totalImagenes">0</h4>
+                <span>Imágenes</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-file-alt text-info"></i>
+            <div class="stat-mini-info">
+                <h4 id="totalDocumentos">0</h4>
+                <span>Documentos</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-database text-warning"></i>
+            <div class="stat-mini-info">
+                <h4 id="totalSize">0</h4>
+                <span>Almacenamiento usado</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-filter me-2"></i>Filtros de Búsqueda</h5>
+            <div>
+                <button class="btn-outline-custom btn-sm" id="btnTodas">
+                    <i class="fas fa-images"></i> Todas
+                </button>
+                <button class="btn-outline-custom btn-sm" id="btnImagenes">
+                    <i class="fas fa-image"></i> Imágenes
+                </button>
+                <button class="btn-outline-custom btn-sm" id="btnDocumentos">
+                    <i class="fas fa-file-alt"></i> Documentos
+                </button>
+                <button class="btn-outline-custom btn-sm" id="clearFilters">
+                    <i class="fas fa-eraser"></i> Limpiar
+                </button>
+            </div>
+        </div>
+        <div class="filters-row">
+            <div class="filter-group">
+                <label><i class="fas fa-tag"></i> Tipo de evidencia</label>
+                <select id="filterTipoEvidencia" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="imagen">Imagen</option>
+                    <option value="documento">Documento</option>
+                    <option value="video">Video</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-layer-group"></i> Tipo de incidencia</label>
+                <select id="filterTipoIncidencia" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="Hardware">Hardware</option>
+                    <option value="Software">Software</option>
+                    <option value="Red">Red</option>
+                    <option value="Acceso">Acceso</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> Buscar</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Título, descripción...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Galería de evidencias -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-images me-2"></i>Galería de Evidencias</h5>
+            <button class="btn-primary-custom btn-sm" data-bs-toggle="modal" data-bs-target="#subirEvidenciaModal">
+                <i class="fas fa-upload"></i> Subir Evidencia
+            </button>
+        </div>
+        <div class="gallery-container" id="galleryContainer">
+            <div class="gallery-empty" id="galleryEmpty">
+                <i class="fas fa-images fa-4x text-muted mb-3"></i>
+                <p>No hay evidencias registradas</p>
+                <button class="btn-primary-custom" data-bs-toggle="modal" data-bs-target="#subirEvidenciaModal">
+                    <i class="fas fa-upload me-2"></i>Subir primera evidencia
+                </button>
+            </div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+        <div class="pagination-container mt-4" id="galleryPagination">
+            <!-- Paginación dinámica -->
+        </div>
+    </div>
+
+    <!-- Sección de incidencias con evidencias -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-tasks me-2"></i>Incidencias con Evidencias</h5>
+            <div class="table-info">
+                <span class="badge bg-primary" id="totalIncidenciasConEvidencias">0</span> incidencias tienen evidencias
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-evidencias">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Título</th>
+                        <th>Tipo</th>
+                        <th>Urgencia</th>
+                        <th>Estado</th>
+                        <th>Usuario</th>
+                        <th>Fecha</th>
+                        <th>Evidencias</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="incidenciasTable">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Subir Evidencia -->
+<div class="modal fade" id="subirEvidenciaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-upload me-2"></i>Subir Nueva Evidencia</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="subirEvidenciaForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Seleccionar Incidencia *</label>
+                            <select id="evidenciaIncidencia" class="form-select" required>
+                                <option value="">Seleccionar incidencia...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Título de la evidencia *</label>
+                            <input type="text" id="evidenciaTitulo" class="form-control" required placeholder="Ej: Captura de pantalla del error">
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Descripción</label>
+                            <textarea id="evidenciaDescripcion" class="form-control" rows="2" placeholder="Describa el contenido de la evidencia..."></textarea>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Archivo *</label>
+                            <input type="file" id="evidenciaArchivo" class="form-control" accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.txt" required>
+                            <small class="text-muted">Formatos soportados: JPG, PNG, GIF, PDF, DOC, XLS, TXT (Max 10MB)</small>
+                        </div>
+                        <div class="col-md-12" id="previewContainer" style="display: none;">
+                            <label class="form-label">Vista previa</label>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-cloud-upload-alt me-2"></i>Subir Evidencia
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Evidencia -->
+<div class="modal fade" id="verEvidenciaModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fas fa-eye me-2"></i>Detalle de Evidencia</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="evidenciaDetailContent">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-danger" id="btnEliminarEvidencia">
+                    <i class="fas fa-trash-alt me-2"></i>Eliminar Evidencia
+                </button>
+                <button type="button" class="btn btn-primary" id="btnDescargarEvidencia">
+                    <i class="fas fa-download me-2"></i>Descargar
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Ver Incidencia Completa -->
+<div class="modal fade" id="verIncidenciaCompletaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-secondary text-white">
+                <h5 class="modal-title"><i class="fas fa-info-circle me-2"></i>Detalle Completo de Incidencia</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="incidenciaCompletaContent">
+                <!-- Contenido dinámico -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lightbox2@2.11.3/dist/js/lightbox.min.js"></script>
+<script src="../js/global.js"></script>
+<script src="../js/visualizacionEvidencias.js"></script>
+</body>
+</html>

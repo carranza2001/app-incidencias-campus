@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sistema de Gestión de Incidencias USAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<!-- Overlay para el menú móvil -->
+<div class="menu-overlay" id="menuOverlay"></div>
+
+<!-- Sidebar / Menú Hamburguesa -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="d-flex align-items-center justify-content-between w-100">
+            <div class="d-flex align-items-center">
+                <img src="img/logo_usat.png" alt="USAT" style="height: 45px;">
+                <div class="ms-2">
+                    <div class="sidebar-title">SISTEMA DE</div>
+                    <div class="sidebar-subtitle">GESTIÓN DE INCIDENCIAS</div>
+                </div>
+            </div>
+            <button class="close-menu-btn" id="closeMenuBtn">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="user-info">
+        <div class="user-avatar">
+            <i class="fas fa-user-tie fa-2x"></i>
+        </div>
+        <div class="user-details">
+            <h6 id="userNameDisplay">Administrador</h6>
+            <small>admin@usat.edu.pe</small>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <!-- Módulo 1: Gestión de Incidencias -->
+            <li class="nav-item">
+                <a href="modulos/gestionIncidencias.html" class="nav-link">
+                    <i class="fas fa-tasks"></i>
+                    <span>Gestión de Incidencias</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 2: Clasificación y Derivación de Casos -->
+            <li class="nav-item">
+                <a href="modulos/clasificacionDerivacion.html" class="nav-link">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Clasificación y Derivación</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 3: Cambio de Estados -->
+            <li class="nav-item">
+                <a href="modulos/cambioEstados.html" class="nav-link">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Cambio de Estados</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 4: Visualización de Evidencias -->
+            <li class="nav-item">
+                <a href="modulos/visualizacionEvidencias.html" class="nav-link">
+                    <i class="fas fa-image"></i>
+                    <span>Visualización de Evidencias</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 5: Gestión de Usuarios -->
+            <li class="nav-item">
+                <a href="modulos/gestionUsuarios.html" class="nav-link">
+                    <i class="fas fa-users"></i>
+                    <span>Gestión de Usuarios</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 6: Respuesta y Seguimiento -->
+            <li class="nav-item">
+                <a href="modulos/respuestaSeguimiento.html" class="nav-link">
+                    <i class="fas fa-comments"></i>
+                    <span>Respuesta y Seguimiento</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 7: Reporte Geográfico -->
+            <li class="nav-item">
+                <a href="modulos/reporteGeografico.html" class="nav-link">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Reporte Geográfico</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 8: Reportes Administrativos -->
+            <li class="nav-item">
+                <a href="modulos/reportesAdministrativos.html" class="nav-link">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Reportes Administrativos</span>
+                </a>
+            </li>
+            
+            <!-- Módulo 9: Panel Resumen -->
+            <li class="nav-item">
+                <a href="modulos/panelResumen.html" class="nav-link">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>Panel Resumen</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="sidebar-footer">
+        <button class="logout-btn" id="logoutBtn">
+            <i class="fas fa-sign-out-alt"></i>
+            <span>Cerrar Sesión</span>
+        </button>
+    </div>
+</aside>
+
+<!-- Contenido principal -->
+<main class="main-content">
+    <header class="top-header">
+        <button class="menu-toggle" id="menuToggle">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-title">
+            <h4>Sistema de Gestión de Incidencias</h4>
+            <p class="mb-0 text-muted small">Seleccione un módulo del menú lateral</p>
+        </div>
+        <div class="header-actions">
+            <div class="notification-icon">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge" id="notificationBadge">0</span>
+            </div>
+            <div class="user-menu">
+                <i class="fas fa-user-circle fa-2x"></i>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <!-- Panel de bienvenida -->
+        <div class="welcome-panel">
+            <div class="welcome-content">
+                <h2>Bienvenido al Sistema de Gestión de Incidencias</h2>
+                <p>Seleccione un módulo del menú lateral para comenzar a gestionar las incidencias del campus USAT</p>
+            </div>
+            <div class="welcome-stats">
+                <div class="stat-mini">
+                    <i class="fas fa-tasks"></i>
+                    <span id="totalIncidenciasMini">0</span>
+                    <small>Incidencias activas</small>
+                </div>
+                <div class="stat-mini">
+                    <i class="fas fa-clock"></i>
+                    <span id="tiempoPromedioMini">0</span>
+                    <small>Tiempo promedio</small>
+                </div>
+                <div class="stat-mini">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="tasaResolucionMini">0%</span>
+                    <small>Tasa de resolución</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid de módulos rápidos -->
+        <div class="modules-grid">
+            <h5 class="mb-3">Accesos rápidos</h5>
+            <div class="row">
+                <div class="col-md-4 col-lg-3 mb-3">
+                    <div class="module-card" onclick="window.location.href='modulos/gestionIncidencias.html'">
+                        <i class="fas fa-tasks fa-2x text-primary"></i>
+                        <h6>Gestión de Incidencias</h6>
+                        <p>Registro y control de incidencias</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-3">
+                    <div class="module-card" onclick="window.location.href='modulos/clasificacionDerivacion.html'">
+                        <i class="fas fa-code-branch fa-2x text-success"></i>
+                        <h6>Clasificación y Derivación</h6>
+                        <p>Derivar a áreas responsables</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-3">
+                    <div class="module-card" onclick="window.location.href='modulos/cambioEstados.html'">
+                        <i class="fas fa-exchange-alt fa-2x text-warning"></i>
+                        <h6>Cambio de Estados</h6>
+                        <p>Actualizar estados con trazabilidad</p>
+                    </div>
+                </div>
+                <div class="col-md-4 col-lg-3 mb-3">
+                    <div class="module-card" onclick="window.location.href='modulos/panelResumen.html'">
+                        <i class="fas fa-chart-pie fa-2x text-info"></i>
+                        <h6>Panel Resumen</h6>
+                        <p>Indicadores clave del sistema</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

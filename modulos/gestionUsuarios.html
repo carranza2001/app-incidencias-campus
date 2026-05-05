@@ -1,0 +1,348 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios | USAT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/gestionUsuarios.css">
+</head>
+<body>
+
+<!-- El menú hamburguesa se inyecta automáticamente por global.js -->
+<div class="modulo-container">
+    <div class="page-header">
+        <h2><i class="fas fa-users me-2"></i>Gestión de Usuarios</h2>
+        <p>Alta, baja, modificación y validación de usuarios del sistema</p>
+    </div>
+
+    <!-- Panel de estadísticas -->
+    <div class="stats-mini-grid">
+        <div class="stat-mini-card">
+            <i class="fas fa-users text-primary"></i>
+            <div class="stat-mini-info">
+                <h4 id="totalUsuarios">0</h4>
+                <span>Total Usuarios</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-user-check text-success"></i>
+            <div class="stat-mini-info">
+                <h4 id="usuariosActivos">0</h4>
+                <span>Usuarios Activos</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-user-clock text-warning"></i>
+            <div class="stat-mini-info">
+                <h4 id="usuariosPendientes">0</h4>
+                <span>Pendientes de Validación</span>
+            </div>
+        </div>
+        <div class="stat-mini-card">
+            <i class="fas fa-user-slash text-danger"></i>
+            <div class="stat-mini-info">
+                <h4 id="usuariosInactivos">0</h4>
+                <span>Usuarios Inactivos</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filtros y acciones -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-filter me-2"></i>Filtros de Búsqueda</h5>
+            <div class="btn-group-header">
+                <button class="btn-primary-custom btn-sm" data-bs-toggle="modal" data-bs-target="#nuevoUsuarioModal">
+                    <i class="fas fa-user-plus"></i> Nuevo Usuario
+                </button>
+                <button class="btn-outline-custom btn-sm" id="btnExportar">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+            </div>
+        </div>
+        <div class="filters-row">
+            <div class="filter-group">
+                <label><i class="fas fa-user-tag"></i> Rol</label>
+                <select id="filterRol" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="admin">Administrador</option>
+                    <option value="personal">Personal</option>
+                    <option value="estudiante">Estudiante</option>
+                    <option value="docente">Docente</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-toggle-on"></i> Estado</label>
+                <select id="filterEstado" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="activo">Activo</option>
+                    <option value="inactivo">Inactivo</option>
+                    <option value="pendiente">Pendiente</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-building"></i> Departamento</label>
+                <select id="filterDepartamento" class="form-select">
+                    <option value="">Todos</option>
+                    <option value="TI">Tecnologías de Información</option>
+                    <option value="Sistemas">Sistemas</option>
+                    <option value="Académico">Académico</option>
+                    <option value="Administrativo">Administrativo</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> Buscar</label>
+                <input type="text" id="searchInput" class="form-control" placeholder="Nombre, email, código...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Tabla de usuarios -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-list me-2"></i>Listado de Usuarios del Sistema</h5>
+            <div class="table-info">
+                <span class="badge bg-primary" id="totalUsuariosFiltrados">0</span> usuarios encontrados
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-usuarios">
+                <thead>
+                    <tr>
+                        <th><input type="checkbox" id="selectAll"></th>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Rol</th>
+                        <th>Departamento</th>
+                        <th>Estado</th>
+                        <th>Último Acceso</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="usuariosTable">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+        <div class="pagination-container">
+            <div class="pagination-info" id="paginationInfo"></div>
+            <nav>
+                <ul class="pagination" id="pagination"></ul>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Panel de solicitudes pendientes -->
+    <div class="content-card">
+        <div class="card-header-custom">
+            <h5><i class="fas fa-clock me-2"></i>Solicitudes Pendientes de Validación</h5>
+            <button class="btn-outline-custom btn-sm" id="validarTodas">
+                <i class="fas fa-check-double"></i> Validar todas
+            </button>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-solicitudes">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Usuario</th>
+                        <th>Nombre Completo</th>
+                        <th>Email</th>
+                        <th>Rol Solicitado</th>
+                        <th>Fecha Solicitud</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="solicitudesTable">
+                    <!-- Datos dinámicos -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Nuevo Usuario -->
+<div class="modal fade" id="nuevoUsuarioModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title"><i class="fas fa-user-plus me-2"></i>Registrar Nuevo Usuario</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="nuevoUsuarioForm">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Código / Usuario *</label>
+                            <input type="text" id="userCodigo" class="form-control" required placeholder="Ej: U20240001">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Contraseña *</label>
+                            <input type="password" id="userPassword" class="form-control" required placeholder="********">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres *</label>
+                            <input type="text" id="userNombres" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos *</label>
+                            <input type="text" id="userApellidos" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email *</label>
+                            <input type="email" id="userEmail" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" id="userTelefono" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Rol *</label>
+                            <select id="userRol" class="form-select" required>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="docente">Docente</option>
+                                <option value="personal">Personal Administrativo</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Departamento</label>
+                            <select id="userDepartamento" class="form-select">
+                                <option value="">Seleccionar...</option>
+                                <option value="TI">Tecnologías de Información</option>
+                                <option value="Sistemas">Sistemas</option>
+                                <option value="Académico">Académico</option>
+                                <option value="Administrativo">Administrativo</option>
+                                <option value="Biblioteca">Biblioteca</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Estado *</label>
+                            <select id="userEstado" class="form-select" required>
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                                <option value="pendiente">Pendiente de validación</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Registrar Usuario
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Editar Usuario -->
+<div class="modal fade" id="editarUsuarioModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title"><i class="fas fa-edit me-2"></i>Editar Usuario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="editarUsuarioForm">
+                <div class="modal-body">
+                    <input type="hidden" id="editUserId">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Código / Usuario</label>
+                            <input type="text" id="editCodigo" class="form-control" readonly>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nueva Contraseña (opcional)</label>
+                            <input type="password" id="editPassword" class="form-control" placeholder="Dejar vacío para no cambiar">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Nombres</label>
+                            <input type="text" id="editNombres" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Apellidos</label>
+                            <input type="text" id="editApellidos" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" id="editEmail" class="form-control" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Teléfono</label>
+                            <input type="tel" id="editTelefono" class="form-control">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Rol</label>
+                            <select id="editRol" class="form-select" required>
+                                <option value="estudiante">Estudiante</option>
+                                <option value="docente">Docente</option>
+                                <option value="personal">Personal Administrativo</option>
+                                <option value="admin">Administrador</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Departamento</label>
+                            <select id="editDepartamento" class="form-select">
+                                <option value="">Seleccionar...</option>
+                                <option value="TI">Tecnologías de Información</option>
+                                <option value="Sistemas">Sistemas</option>
+                                <option value="Académico">Académico</option>
+                                <option value="Administrativo">Administrativo</option>
+                            </select>
+                        </div>
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Estado</label>
+                            <select id="editEstado" class="form-select" required>
+                                <option value="activo">Activo</option>
+                                <option value="inactivo">Inactivo</option>
+                                <option value="pendiente">Pendiente de validación</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save me-2"></i>Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Resetear Contraseña -->
+<div class="modal fade" id="resetPasswordModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title"><i class="fas fa-key me-2"></i>Restablecer Contraseña</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p>¿Está seguro que desea restablecer la contraseña del usuario <strong id="resetUserName"></strong>?</p>
+                <p>Se enviará un correo con instrucciones para crear una nueva contraseña.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-info" id="confirmarReset">
+                    <i class="fas fa-paper-plane me-2"></i>Enviar correo
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../js/global.js"></script>
+<script src="../js/gestionUsuarios.js"></script>
+</body>
+</html>

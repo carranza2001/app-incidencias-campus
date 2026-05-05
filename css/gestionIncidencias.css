@@ -1,0 +1,179 @@
+/* Estilos específicos para Gestión de Incidencias */
+.modulo-container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h2 {
+    font-size: 24px;
+    color: var(--secondary-color, #1e3a5f);
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #666;
+    margin: 0;
+}
+
+.content-card {
+    background: white;
+    border-radius: 15px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.card-header-custom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.card-header-custom h5 {
+    margin: 0;
+    color: var(--secondary-color, #1e3a5f);
+    font-weight: 600;
+}
+
+/* Tabla de incidencias */
+.table-incidencias {
+    width: 100%;
+}
+
+.table-incidencias thead th {
+    background: #f8f9fa;
+    padding: 12px;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+}
+
+.table-incidencias tbody td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Badges */
+.badge-estado {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-estado.Pendiente { background: #ffc107; color: #000; }
+.badge-estado.En-Proceso { background: #17a2b8; color: #fff; }
+.badge-estado.Resuelta { background: #28a745; color: #fff; }
+.badge-estado.Cerrada { background: #6c757d; color: #fff; }
+
+.badge-urgencia {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.badge-urgencia.Baja { background: #28a745; color: #fff; }
+.badge-urgencia.Media { background: #ffc107; color: #000; }
+.badge-urgencia.Alta { background: #fd7e14; color: #fff; }
+.badge-urgencia.Crítica { background: #dc3545; color: #fff; }
+
+/* Botones de acción */
+.btn-action {
+    padding: 5px 10px;
+    margin: 0 3px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-action:hover {
+    transform: scale(1.05);
+}
+
+.btn-primary-custom {
+    background: var(--primary-color, #0a58ca);
+    color: white;
+}
+
+.btn-success-custom {
+    background: #28a745;
+    color: white;
+}
+
+.btn-warning-custom {
+    background: #ffc107;
+    color: #000;
+}
+
+.btn-danger-custom {
+    background: #dc3545;
+    color: white;
+}
+
+/* Paginación */
+.pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.pagination-info {
+    color: #666;
+    font-size: 14px;
+}
+
+.pagination {
+    margin: 0;
+}
+
+.page-link {
+    color: var(--primary-color, #0a58ca);
+    cursor: pointer;
+}
+
+.page-item.active .page-link {
+    background-color: var(--primary-color, #0a58ca);
+    border-color: var(--primary-color, #0a58ca);
+}
+
+/* Filtros */
+.filters-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.filter-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 5px;
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card-header-custom {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .pagination-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .filters-row {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,127 @@
+/* Estilos mejorados para USAT Alerta Virtual */
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #70a7ea 100%);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.card {
+    border-radius: 20px !important;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15) !important;
+}
+
+.titulo-usat {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0a58ca 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.titulo-alerta {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #0a58ca, #6c757d);
+    border-radius: 3px;
+}
+
+.form-control {
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #0a58ca;
+    box-shadow: 0 0 0 0.2rem rgba(10, 88, 202, 0.1);
+}
+
+.input-group-text {
+    border-radius: 10px 0 0 10px;
+    color: #0a58ca;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0a58ca 0%, #0d6efd 100%);
+    border: none;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #084298 0%, #0a58ca 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(10, 88, 202, 0.3);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Enlace de recuperación */
+a {
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: #084298 !important;
+    text-decoration: underline !important;
+}
+
+/* Modal personalizado */
+.modal-content {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+/* Animación suave para el formulario */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Estilo para placeholder */
+::placeholder {
+    color: #adb5bd;
+    font-size: 14px;
+}
+
+/* Mensaje de error personalizado */
+.error-message {
+    font-size: 12px;
+    margin-top: 5px;
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
