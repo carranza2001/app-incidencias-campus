@@ -49,16 +49,6 @@ function initializeGlobalMenu() {
                 </div>
             </div>
 
-            <div class="user-info">
-                <div class="user-avatar">
-                    <i class="fas fa-user-tie fa-2x"></i>
-                </div>
-                <div class="user-details">
-                    <h6 id="globalUserName">Administrador</h6>
-                    <small>admin@usat.edu.pe</small>
-                </div>
-            </div>
-
             <nav class="sidebar-nav">
                 <ul class="nav-list" id="globalNavList">
                     ${modules.map(module => `
@@ -91,13 +81,13 @@ function initializeGlobalMenu() {
                     <p id="globalPageDescription">Sistema integrado de gestión de incidencias USAT</p>
                 </div>
                 <div class="header-actions">
-                    <div class="notification-icon">
-                        <i class="fas fa-bell"></i>
-                        <span class="notification-badge" id="globalNotificationBadge">0</span>
-                    </div>
                     <div class="user-menu">
                         <i class="fas fa-user-circle fa-2x"></i>
                         <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="notification-icon">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="globalNotificationBadge">0</span>
                     </div>
                 </div>
             </header>
@@ -205,10 +195,6 @@ function checkAuth() {
     }
     
     const username = sessionStorage.getItem('username');
-    const userNameDisplay = document.getElementById('globalUserName');
-    if (userNameDisplay) {
-        userNameDisplay.innerHTML = username === 'admin' ? 'Administrador' : username;
-    }
     return true;
 }
 

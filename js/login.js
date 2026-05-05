@@ -9,9 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const sendRecoverBtn = document.getElementById('sendRecover');
     
     // Credenciales de ejemplo (actualizadas con admin)
-    const validCredentials = {
-        'U12345678': '123456',
-        'U87654321': 'usat2024',
+    const validCredentials = {        
         'admin': 'admin123'  // ← Credenciales que pusiste
     };
     

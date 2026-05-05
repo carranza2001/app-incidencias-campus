@@ -14,10 +14,6 @@ function checkAuth() {
     }
     
     const username = sessionStorage.getItem('username');
-    const userNameDisplay = document.getElementById('userNameDisplay');
-    if (userNameDisplay) {
-        userNameDisplay.innerHTML = username === 'admin' ? 'Administrador' : username;
-    }
 }
 
 // Cargar estadísticas para el panel de bienvenida
